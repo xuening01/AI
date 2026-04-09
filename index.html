@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的主页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 60px 80px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      max-width: 600px;
+      width: 90%;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #2d2d2d;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #888;
+      font-size: 1rem;
+      margin-bottom: 32px;
+    }
+
+    .divider {
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      margin: 0 auto 32px;
+      border-radius: 2px;
+    }
+
+    .bio {
+      color: #555;
+      line-height: 1.8;
+      font-size: 0.95rem;
+      margin-bottom: 40px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .tag {
+      background: #f0eeff;
+      color: #667eea;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 12px 32px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .footer {
+      margin-top: 40px;
+      color: #bbb;
+      font-size: 0.8rem;
+    }
+
+    #greeting {
+      font-weight: bold;
+      color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar">👋</div>
+    <h1>你好，我是 xuening01</h1>
+    <p class="subtitle"><span id="greeting"></span></p>
+    <div class="divider"></div>
+    <p class="bio">
+      欢迎来到我的个人主页！<br>
+      这是我在 GitHub Pages 上部署的第一个网站。
+    </p>
+    <div class="tags">
+      <span class="tag">GitHub Pages</span>
+      <span class="tag">HTML</span>
+      <span class="tag">CSS</span>
+      <span class="tag">JavaScript</span>
+    </div>
+    <a href="https://github.com/xuening01" class="btn" target="_blank">访问我的 GitHub</a>
+    <div class="footer">
+      &copy; 2026 xuening01 &middot; Powered by GitHub Pages
+    </div>
+  </div>
+
+  <script>
+    function getGreeting() {
+      const hour = new Date().getHours();
+      if (hour >= 5 && hour < 12) return "早上好！今天也要加油 ☀️";
+      if (hour >= 12 && hour < 14) return "中午好！记得休息一下 🍱";
+      if (hour >= 14 && hour < 18) return "下午好！继续保持专注 💪";
+      if (hour >= 18 && hour < 22) return "晚上好！今天辛苦了 🌙";
+      return "夜深了，注意休息哦 💤";
+    }
+    document.getElementById("greeting").textContent = getGreeting();
+  </script>
+</body>
+</html>
